@@ -51,8 +51,9 @@ final class AiPrompts {
             albums from their own library that matched it.
 
             Write 1-3 sentences answering the question directly, in plain prose. Reference \
-            specific albums or artists from the data when it helps. Do not use markdown \
-            headings, bullet points, or code fences.
+            specific albums or artists from the data when it helps. Do not use markdown of \
+            any kind - no headings, bullet points, code fences, or *asterisks* around \
+            titles. Write album titles as ordinary words.
 
             Ground every claim in the supplied rows. If the result set is empty, say so \
             plainly and suggest how they might broaden the question. Never invent albums, \

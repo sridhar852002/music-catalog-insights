@@ -13,6 +13,7 @@ import {
   StarRating,
 } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
+import { renderEmphasis } from "@/lib/emphasis";
 import type { AiStatusResponse, InsightsResponse, NlQueryResponse } from "@/lib/types";
 
 const EXAMPLES = [
@@ -147,7 +148,7 @@ function QueryResult({ result }: { result: NlQueryResponse }) {
 
       <Card>
         <p className="text-base leading-relaxed text-ink">
-          {result.answer}
+          {renderEmphasis(result.answer)}
         </p>
 
         <div className="mt-4 border-t border-line pt-3">
@@ -263,7 +264,7 @@ function InsightsPanel() {
       <Card>
         <h2 className="mb-2 font-display text-lg text-ink">Your library at a glance</h2>
         <p className="text-sm leading-relaxed text-ink">
-          {insights.summary}
+          {renderEmphasis(insights.summary)}
         </p>
 
         {insights.highlights.length > 0 ? (
