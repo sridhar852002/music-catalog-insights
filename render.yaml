@@ -1,0 +1,59 @@
+# Render blueprint: managed Postgres + the Spring Boot API.
+#
+# The API lives here rather than on Vercel because Vercel has no JVM runtime - its
+# functions run Node.js, Python, Ruby, Go or Bun, so a Spring Boot service cannot be
+# deployed there at all. The Next.js frontend goes to Vercel separately
+# (frontend/vercel.json), which also lets the two halves scale independently.
+#
+# After the first deploy, set these two in the Render dashboard:
+#   APP_CORS_ALLOWED_ORIGINS -> your Vercel URL (e.g. https://your-app.vercel.app)
+#   NVIDIA_NIM_API_KEY       -> your nvapi- key from https://build.nvidia.com
+# Both are marked `sync: false` so they are never committed to the repo.
+
+databases:
+  - name: music-insights-db
+    databaseName: music_insights
+    plan: free
+
+services:
+  - type: web
+    name: music-insights-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      # Render's `connectionString` is a postgres:// URL that the JDBC driver cannot
+      # read, so the parts are injected individually and application.yml assembles
+      # the jdbc: URL from them.
+      - key: DB_HOST
+        fromDatabase:
+          name: music-insights-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: music-insights-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: music-insights-db
+          property: database
+      - key: DATABASE_USERNAME
+        fromDatabase:
+          name: music-insights-db
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: music-insights-db
+          property: password
+
+      - key: APP_JWT_SECRET
+        generateValue: true
+
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: NVIDIA_NIM_API_KEY
+        sync: false
+      - key: NVIDIA_NIM_MODEL
+        value: z-ai/glm-5.2

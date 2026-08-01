@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: music-insights
+
+  datasource:
+    # Managed Postgres providers (Render, Railway, Heroku) hand out a
+    # `postgres://user:pass@host/db` URL, which the JDBC driver cannot parse. So the
+    # URL is composed from the individual connection properties they also expose,
+    # with DATABASE_URL left as a direct override for anyone who has a real JDBC URL.
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:music_insights}${DB_URL_PARAMS:}}
+    username: ${DATABASE_USERNAME:${USER:postgres}}
+    password: ${DATABASE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 20000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway owns the schema. Hibernate only validates that the entities match it.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    # Base64-encoded HMAC-SHA256 key. MUST be overridden in production via APP_JWT_SECRET.
+    secret: ${APP_JWT_SECRET:ZGV2LW9ubHktc2VjcmV0LWtleS1kby1ub3QtdXNlLWluLXByb2R1Y3Rpb24tMTIzNDU2Nzg5MA==}
+    issuer: music-insights
+    expiration-minutes: ${APP_JWT_EXPIRATION_MINUTES:720}
+
+  cors:
+    # Comma-separated list of allowed frontend origins.
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+  itunes:
+    base-url: ${ITUNES_BASE_URL:https://itunes.apple.com}
+    country: ${ITUNES_COUNTRY:US}
+    connect-timeout-ms: 3000
+    read-timeout-ms: 8000
+    cache-ttl-minutes: 10
+    cache-max-entries: 500
+
+  ai:
+    # NVIDIA NIM exposes an OpenAI-compatible Chat Completions API.
+    # Get a free key (nvapi-...) at https://build.nvidia.com -> any model -> "Get API Key".
+    provider: nvidia-nim
+    base-url: ${NVIDIA_NIM_BASE_URL:https://integrate.api.nvidia.com/v1}
+    api-key: ${NVIDIA_NIM_API_KEY:}
+    model: ${NVIDIA_NIM_MODEL:z-ai/glm-5.2}
+    temperature: 0.2
+    top-p: 0.7
+    max-tokens: 2048
+    connect-timeout-ms: 5000
+    read-timeout-ms: 60000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.ledgercfo.musicinsights: ${APP_LOG_LEVEL:INFO}

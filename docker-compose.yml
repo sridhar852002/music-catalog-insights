@@ -1,0 +1,59 @@
+# One-command local stack: Postgres + API + web.
+#
+#   cp backend/.env.example .env   # then set NVIDIA_NIM_API_KEY if you have one
+#   docker compose up --build
+#
+# Frontend on http://localhost:3000, API on http://localhost:8080.
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: music_insights
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # The API's Flyway migration fails if it starts before Postgres accepts
+      # connections, so the dependency below waits on this rather than on start-up.
+      test: ["CMD-SHELL", "pg_isready -U postgres -d music_insights"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: music_insights
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      APP_CORS_ALLOWED_ORIGINS: http://localhost:3000
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-ZGV2LW9ubHktc2VjcmV0LWtleS1kby1ub3QtdXNlLWluLXByb2R1Y3Rpb24tMTIzNDU2Nzg5MA==}
+      # Optional: without it the AI feature runs on its rule-based fallback.
+      NVIDIA_NIM_API_KEY: ${NVIDIA_NIM_API_KEY:-}
+      NVIDIA_NIM_MODEL: ${NVIDIA_NIM_MODEL:-z-ai/glm-5.2}
+    ports:
+      - "8080:8080"
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # Baked in at build time: Next.js inlines NEXT_PUBLIC_* into the client bundle.
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8080
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

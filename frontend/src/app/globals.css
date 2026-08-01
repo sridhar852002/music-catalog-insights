@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/*
+ * Chart palette.
+ *
+ * These are the validated categorical slots, in fixed order. The dark column is
+ * the same eight hues re-stepped for a dark surface, not an automatic flip, and
+ * both sets were checked with the palette validator (lightness band, chroma
+ * floor, adjacent CVD separation, normal-vision floor, contrast).
+ *
+ * Slots are assigned by identity and never by rank, so filtering the data never
+ * repaints a category. Single-series charts use --chart-1 for every mark rather
+ * than a value ramp: bar length already encodes the magnitude.
+ */
+.viz-root {
+  --chart-1: #2a78d6; /* blue    */
+  --chart-2: #eb6834; /* orange  */
+  --chart-3: #1baf7a; /* aqua    */
+  --chart-4: #eda100; /* yellow  */
+  --chart-5: #e87ba4; /* magenta */
+  --chart-6: #008300; /* green   */
+
+  --chart-grid: #e6e6e3;
+  --chart-axis: #8a8a85;
+  --chart-surface: #ffffff;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d8d8d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    --chart-1: #3987e5;
+    --chart-2: #d95926;
+    --chart-3: #199e70;
+    --chart-4: #c98500;
+    --chart-5: #d55181;
+    --chart-6: #008300;
+
+    --chart-grid: #2c2c2a;
+    --chart-axis: #8f8f88;
+    --chart-surface: #0f172a;
+    --chart-tooltip-bg: #0f172a;
+    --chart-tooltip-border: #334155;
+  }
+}
