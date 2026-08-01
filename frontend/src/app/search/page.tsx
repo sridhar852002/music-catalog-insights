@@ -171,8 +171,8 @@ function SearchView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Search the catalog</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="font-display text-3xl text-ink sm:text-4xl">Search the catalog</h1>
+        <p className="mt-1 text-sm text-muted">
           Find albums on the public iTunes catalog and save them to your library.
         </p>
       </div>
@@ -184,16 +184,16 @@ function SearchView() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search albums by artist or title, e.g. Radiohead"
           aria-label="Search albums"
-          className="w-full rounded-lg border border-slate-300 bg-white py-3 pl-11 pr-11 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900"
+          className="w-full rounded-md border border-line-strong bg-card py-3 pl-11 pr-11 text-sm text-ink outline-none transition placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
         <span
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-faint"
           aria-hidden="true"
         >
           ⌕
         </span>
         {searching ? (
-          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-faint">
             <Spinner />
           </span>
         ) : null}
@@ -226,7 +226,7 @@ function SearchView() {
 
       {!searching && results.length > 0 ? (
         <>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-muted">
             Showing {results.length} album{results.length === 1 ? "" : "s"}
           </p>
 
@@ -266,8 +266,8 @@ function AlbumCard({
   onSave: () => void;
 }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div className="relative aspect-square w-full bg-slate-100 dark:bg-slate-800">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-card transition hover:border-line-strong">
+      <div className="relative aspect-square w-full bg-card-sunken">
         {item.artworkUrl ? (
           /* eslint-disable-next-line @next/next/no-img-element --
              Apple's CDN already serves this at exactly the size we render, so routing it
@@ -279,33 +279,33 @@ function AlbumCard({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-3xl text-slate-300">
+          <div className="flex h-full w-full items-center justify-center text-3xl text-faint">
             ♪
           </div>
         )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 text-sm font-semibold" title={item.title}>
+        <h3 className="line-clamp-2 font-display text-base leading-snug text-ink" title={item.title}>
           {item.title}
         </h3>
-        <p className="mt-0.5 line-clamp-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-0.5 line-clamp-1 text-sm text-muted">
           {item.artistName}
         </p>
 
-        <div className="mt-2 flex flex-wrap gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-2 flex flex-wrap gap-1.5 text-xs text-muted">
           {item.genre ? (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+            <span className="rounded-sm bg-card-sunken px-1.5 py-0.5">
               {item.genre}
             </span>
           ) : null}
           {item.releaseDate ? (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+            <span className="rounded-sm bg-card-sunken px-1.5 py-0.5">
               {item.releaseDate.slice(0, 4)}
             </span>
           ) : null}
           {item.trackCount ? (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 dark:bg-slate-800">
+            <span className="rounded-sm bg-card-sunken px-1.5 py-0.5">
               {item.trackCount} tracks
             </span>
           ) : null}
@@ -313,7 +313,7 @@ function AlbumCard({
 
         <div className="mt-auto pt-4">
           {item.savedInLibrary ? (
-            <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+            <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-positive-soft px-3 py-2 text-sm font-medium text-positive">
               ✓ In your library
             </span>
           ) : (

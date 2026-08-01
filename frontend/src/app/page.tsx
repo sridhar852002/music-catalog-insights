@@ -17,7 +17,7 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen flex-1 items-center justify-center">
-      <Spinner className="h-6 w-6 text-slate-400" />
+      <Spinner className="h-6 w-6 text-faint" />
       <span className="sr-only">Loading</span>
     </div>
   );

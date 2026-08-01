@@ -52,28 +52,28 @@ export default function LoginPage() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="h-6 w-6 text-slate-400" />
+        <Spinner className="h-6 w-6 text-faint" />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
-        <div className="mb-7 text-center">
-          <div className="mb-2 text-3xl" aria-hidden="true">
-            ♪
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight">Music Catalog Insights</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        <div className="mb-8 text-center">
+          <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-faint">
+            Personal music library
+          </p>
+          <h1 className="font-display text-4xl text-ink">Music Catalog Insights</h1>
+          <p className="mx-auto mt-3 max-w-sm text-sm text-muted">
             Search the iTunes catalog, build your album library, and explore it with
             analytics and AI.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-line bg-card p-6">
           <div
-            className="mb-5 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+            className="mb-6 grid grid-cols-2 gap-1 rounded-md bg-card-sunken p-1"
             role="tablist"
           >
             {(["login", "register"] as Mode[]).map((value) => (
@@ -83,10 +83,10 @@ export default function LoginPage() {
                 role="tab"
                 aria-selected={mode === value}
                 onClick={() => switchMode(value)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+                className={`rounded-sm px-3 py-1.5 text-sm font-medium transition ${
                   mode === value
-                    ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-slate-100"
-                    : "text-slate-600 dark:text-slate-400"
+                    ? "bg-card text-ink shadow-sm"
+                    : "text-muted hover:text-ink"
                 }`}
               >
                 {value === "login" ? "Sign in" : "Create account"}
@@ -134,7 +134,7 @@ export default function LoginPage() {
             {error ? (
               <p
                 role="alert"
-                className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300"
+                className="rounded-md border-l-2 border-danger bg-danger-soft px-3 py-2 text-sm text-danger"
               >
                 {error}
               </p>
@@ -176,7 +176,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+        className="mb-1.5 block text-sm font-medium text-ink"
       >
         {label}
       </label>
@@ -190,7 +190,7 @@ function Field({
         autoComplete={autoComplete}
         required={required}
         minLength={minLength}
-        className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950"
+        className="w-full rounded-md border border-line-strong bg-card px-3 py-2 text-sm text-ink outline-none transition placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/20"
       />
     </div>
   );

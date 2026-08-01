@@ -1,59 +1,83 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Warm editorial theme - "liner notes" rather than dashboard.
+ *
+ * Every colour is a SEMANTIC token (paper / card / ink / muted / line / accent),
+ * declared once here for light and re-declared for dark. Components then use
+ * `bg-card text-ink border-line` and carry no `dark:` colour variants at all -
+ * the mode swap happens in one place instead of being repeated at every call site.
+ *
+ * Neutrals are deliberately warm (a touch of yellow/red) rather than the cool
+ * blue-grey of a default palette. That is what makes it read as printed paper, and
+ * it also matches the surfaces the chart palette was validated against.
+ *
+ * All ink/muted/accent pairs were checked against their backgrounds for WCAG AA
+ * (worst case 4.88:1 on a 4.5 requirement) in both modes.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --paper: #faf8f4; /* page background - warm off-white */
+  --card: #ffffff; /* raised surfaces */
+  --card-sunken: #f2efe9; /* wells, image placeholders */
+
+  --ink: #1c1a17; /* primary text */
+  --muted: #6b6560; /* secondary text  5.42:1 on paper */
+  --faint: #9a938b; /* placeholders, tertiary */
+
+  --line: #e5e0d8; /* hairline borders */
+  --line-strong: #d3ccc0; /* input borders, needs 3:1 */
+
+  --accent: #c2410c; /* burnt orange  4.88:1 on paper */
+  --accent-hover: #9a3412;
+  --accent-soft: #fdf0e8; /* active nav / selected chip background */
+  --on-accent: #ffffff; /* 5.18:1 on accent */
+
+  --danger: #b3261e;
+  --danger-soft: #fdf0ef;
+  --positive: #1f6f4a;
+  --positive-soft: #eaf4ee;
+
+  /* Chart tokens. The categorical slots are the validated palette; they are the
+     one place a raw hue is intentional, since they encode identity. */
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+  --chart-6: #008300;
+
+  --chart-grid: #ece7de;
+  --chart-axis: #8d867e;
+  --chart-surface: var(--card);
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d3ccc0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+    --paper: #1a1917;
+    --card: #232120;
+    --card-sunken: #2b2826;
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-}
+    --ink: #f5f2ec;
+    --muted: #a8a29a; /* 6.34:1 on card */
+    --faint: #7d766e;
 
-/*
- * Chart palette.
- *
- * These are the validated categorical slots, in fixed order. The dark column is
- * the same eight hues re-stepped for a dark surface, not an automatic flip, and
- * both sets were checked with the palette validator (lightness band, chroma
- * floor, adjacent CVD separation, normal-vision floor, contrast).
- *
- * Slots are assigned by identity and never by rank, so filtering the data never
- * repaints a category. Single-series charts use --chart-1 for every mark rather
- * than a value ramp: bar length already encodes the magnitude.
- */
-.viz-root {
-  --chart-1: #2a78d6; /* blue    */
-  --chart-2: #eb6834; /* orange  */
-  --chart-3: #1baf7a; /* aqua    */
-  --chart-4: #eda100; /* yellow  */
-  --chart-5: #e87ba4; /* magenta */
-  --chart-6: #008300; /* green   */
+    --line: #332f2c;
+    --line-strong: #423d39;
 
-  --chart-grid: #e6e6e3;
-  --chart-axis: #8a8a85;
-  --chart-surface: #ffffff;
-  --chart-tooltip-bg: #ffffff;
-  --chart-tooltip-border: #d8d8d4;
-}
+    --accent: #ea6a33; /* 5.04:1 on card */
+    --accent-hover: #f58453;
+    --accent-soft: #2e211a;
+    --on-accent: #1a1917; /* dark ink on a bright accent, 5.53:1 */
 
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .viz-root {
+    --danger: #f08a80;
+    --danger-soft: #35211f;
+    --positive: #6fc59a;
+    --positive-soft: #1c2f26;
+
+    /* Same six hues, re-stepped for a dark surface - not an automatic flip. */
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
@@ -61,10 +85,61 @@ body {
     --chart-5: #d55181;
     --chart-6: #008300;
 
-    --chart-grid: #2c2c2a;
-    --chart-axis: #8f8f88;
-    --chart-surface: #0f172a;
-    --chart-tooltip-bg: #0f172a;
-    --chart-tooltip-border: #334155;
+    --chart-grid: #322e2b;
+    --chart-axis: #8f8880;
+    --chart-tooltip-bg: #232120;
+    --chart-tooltip-border: #423d39;
   }
+}
+
+/* Expose the semantic tokens as Tailwind utilities: bg-paper, text-ink,
+   border-line, bg-accent, and so on. `inline` is required because the values are
+   var() references that must resolve at use time, not be inlined at build time. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-card-sunken: var(--card-sunken);
+
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/*
+ * Display face for headings and album titles. Fraunces is a variable serif with a
+ * soft, slightly irregular character that suits a music catalogue; the optical-size
+ * axis is pushed up so titles get the high-contrast display cut rather than the
+ * text cut.
+ */
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-variation-settings: "SOFT" 40, "WONK" 1, "opsz" 40;
+  letter-spacing: -0.015em;
+}
+
+/* Numerals in stat tiles and tables should line up column-wise. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

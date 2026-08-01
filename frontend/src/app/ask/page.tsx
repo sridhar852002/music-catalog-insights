@@ -66,19 +66,19 @@ function AskView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Ask your library</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="font-display text-3xl text-ink sm:text-4xl">Ask your library</h1>
+        <p className="mt-1 text-sm text-muted">
           Ask in plain English. The question is translated into a structured filter that
           runs against your saved albums.
         </p>
       </div>
 
       {status ? (
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           {status.enabled ? (
             <>
               Model:{" "}
-              <span className="font-medium text-slate-700 dark:text-slate-300">
+              <span className="font-medium text-ink">
                 {status.model}
               </span>{" "}
               via {status.provider}
@@ -99,7 +99,7 @@ function AskView() {
           placeholder="e.g. my best rated jazz albums from the 60s"
           aria-label="Your question"
           maxLength={500}
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-900"
+          className="flex-1 rounded-md border border-line-strong bg-card px-4 py-3 text-sm text-ink outline-none transition placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
         <Button type="submit" disabled={asking || question.trim().length < 3}>
           {asking ? <Spinner /> : null}
@@ -117,7 +117,7 @@ function AskView() {
               ask(example);
             }}
             disabled={asking}
-            className="rounded-full border border-slate-300 px-3 py-1 text-xs text-slate-600 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+            className="rounded-full border border-line-strong px-3 py-1 text-xs text-muted transition hover:border-accent hover:text-accent disabled:opacity-50"
           >
             {example}
           </button>
@@ -146,21 +146,21 @@ function QueryResult({ result }: { result: NlQueryResponse }) {
       {result.notice ? <Notice>{result.notice}</Notice> : null}
 
       <Card>
-        <p className="text-base leading-relaxed text-slate-800 dark:text-slate-200">
+        <p className="text-base leading-relaxed text-ink">
           {result.answer}
         </p>
 
-        <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
+        <div className="mt-4 border-t border-line pt-3">
           {/*
             Showing the filter that actually ran keeps the feature honest: the user
             can see exactly how their question was interpreted, and spot it when the
             interpretation is wrong.
           */}
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-muted">
             <span className="font-medium">How this was interpreted:</span>{" "}
             {result.interpretation}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-faint">
             Planned by {result.plannedBy} · {result.matchCount} match
             {result.matchCount === 1 ? "" : "es"}
           </p>
@@ -178,9 +178,9 @@ function QueryResult({ result }: { result: NlQueryResponse }) {
           {result.results.map((album) => (
             <div
               key={album.id}
-              className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+              className="flex gap-3 rounded-lg border border-line bg-card p-3"
             >
-              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-slate-100 dark:bg-slate-800">
+              <div className="h-16 w-16 shrink-0 overflow-hidden rounded-sm bg-card-sunken">
                 {album.artworkUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element -- see search page */
                   <img
@@ -190,20 +190,20 @@ function QueryResult({ result }: { result: NlQueryResponse }) {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-slate-300">
+                  <div className="flex h-full w-full items-center justify-center text-faint">
                     ♪
                   </div>
                 )}
               </div>
 
               <div className="min-w-0 flex-1">
-                <p className="line-clamp-1 text-sm font-semibold" title={album.title}>
+                <p className="line-clamp-1 font-display text-sm text-ink" title={album.title}>
                   {album.title}
                 </p>
-                <p className="line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
+                <p className="line-clamp-1 text-xs text-muted">
                   {album.artistName}
                 </p>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <p className="mt-0.5 text-xs text-faint">
                   {[
                     album.genre,
                     album.releaseDate?.slice(0, 4),
@@ -261,8 +261,8 @@ function InsightsPanel() {
       {insights.notice ? <Notice>{insights.notice}</Notice> : null}
 
       <Card>
-        <h2 className="mb-2 text-sm font-semibold">Your library at a glance</h2>
-        <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <h2 className="mb-2 font-display text-lg text-ink">Your library at a glance</h2>
+        <p className="text-sm leading-relaxed text-ink">
           {insights.summary}
         </p>
 
@@ -271,9 +271,9 @@ function InsightsPanel() {
             {insights.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="flex gap-2 text-sm text-slate-600 dark:text-slate-400"
+                className="flex gap-2 text-sm text-muted"
               >
-                <span className="text-indigo-500" aria-hidden="true">
+                <span className="text-accent" aria-hidden="true">
                   •
                 </span>
                 {highlight}
@@ -283,13 +283,13 @@ function InsightsPanel() {
         ) : null}
 
         {insights.recommendations.length > 0 ? (
-          <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
-            <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500">
+          <div className="mt-4 border-t border-line pt-3">
+            <p className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
               Suggestions
             </p>
             <ul className="space-y-1.5">
               {insights.recommendations.map((rec) => (
-                <li key={rec} className="text-sm text-slate-600 dark:text-slate-400">
+                <li key={rec} className="text-sm text-muted">
                   {rec}
                 </li>
               ))}
@@ -297,7 +297,7 @@ function InsightsPanel() {
           </div>
         ) : null}
 
-        <p className="mt-4 text-xs text-slate-400">Generated by {insights.generatedBy}</p>
+        <p className="mt-4 text-xs text-faint">Generated by {insights.generatedBy}</p>
       </Card>
     </div>
   );

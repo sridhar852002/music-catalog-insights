@@ -2,6 +2,14 @@
 
 import type { ReactNode } from "react";
 
+/*
+ * Shared primitives.
+ *
+ * Every colour here is a semantic token (paper / card / ink / muted / line /
+ * accent) defined once in globals.css for each mode, so nothing below carries a
+ * `dark:` colour variant. Changing the theme is a one-file edit.
+ */
+
 /** Card shell used by every panel so spacing and borders stay consistent. */
 export function Card({
   children,
@@ -11,9 +19,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div
-      className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 ${className}`}
-    >
+    <div className={`rounded-lg border border-line bg-card p-5 ${className}`}>
       {children}
     </div>
   );
@@ -28,22 +34,41 @@ export function SectionHeading({
 }) {
   return (
     <div className="mb-4">
-      <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
+      <h2 className="font-display text-lg text-ink">{title}</h2>
+      {subtitle ? <p className="mt-0.5 text-sm text-muted">{subtitle}</p> : null}
+    </div>
+  );
+}
+
+/**
+ * Page title. Kept as its own component so the display face and the rule beneath
+ * it stay identical across pages instead of being re-typed each time.
+ */
+export function PageHeading({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <div className="border-b border-line pb-5">
+      <h1 className="font-display text-3xl text-ink sm:text-4xl">{title}</h1>
       {subtitle ? (
-        <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
+        <p className="mt-2 max-w-2xl text-sm text-muted">{subtitle}</p>
       ) : null}
     </div>
   );
 }
 
 /**
- * Skeleton placeholder. Sized to match the content it replaces so the layout does not
- * jump when real data arrives.
+ * Skeleton placeholder. Sized to match the content it replaces so the layout does
+ * not jump when real data arrives.
  */
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded bg-slate-200 dark:bg-slate-800 ${className}`}
+      className={`animate-pulse rounded bg-card-sunken ${className}`}
       aria-hidden="true"
     />
   );
@@ -51,12 +76,9 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 export function SkeletonCardGrid({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: count }).map((_, i) => (
-        <div
-          key={i}
-          className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-        >
+        <div key={i} className="rounded-lg border border-line bg-card p-4">
           <Skeleton className="mb-3 aspect-square w-full" />
           <Skeleton className="mb-2 h-4 w-3/4" />
           <Skeleton className="h-3 w-1/2" />
@@ -79,13 +101,13 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-6 py-14 text-center dark:border-slate-700">
-      <div className="mb-3 text-3xl text-slate-400" aria-hidden="true">
+    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line-strong px-6 py-16 text-center">
+      <div className="mb-3 text-3xl text-faint" aria-hidden="true">
         {icon}
       </div>
-      <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
-      <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">{description}</p>
-      {action ? <div className="mt-5">{action}</div> : null}
+      <h3 className="font-display text-xl text-ink">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm text-muted">{description}</p>
+      {action ? <div className="mt-6">{action}</div> : null}
     </div>
   );
 }
@@ -101,17 +123,15 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 dark:border-red-900/50 dark:bg-red-950/40"
+      className="rounded-lg border border-danger/30 bg-danger-soft px-5 py-4"
     >
-      <p className="text-sm font-medium text-red-800 dark:text-red-300">
-        Something went wrong
-      </p>
-      <p className="mt-1 text-sm text-red-700 dark:text-red-400">{message}</p>
+      <p className="text-sm font-semibold text-danger">Something went wrong</p>
+      <p className="mt-1 text-sm text-ink/80">{message}</p>
       {onRetry ? (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-3 rounded-md border border-red-300 bg-white px-3 py-1.5 text-sm font-medium text-red-800 transition hover:bg-red-100 dark:border-red-800 dark:bg-transparent dark:text-red-300 dark:hover:bg-red-900/40"
+          className="mt-3 rounded-md border border-danger/40 px-3 py-1.5 text-sm font-medium text-danger transition hover:bg-danger/10"
         >
           Try again
         </button>
@@ -123,7 +143,7 @@ export function ErrorState({
 /** Non-blocking advisory, used for the AI fallback notice. */
 export function Notice({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">
+    <div className="rounded-lg border-l-2 border-accent bg-accent-soft px-4 py-3 text-sm text-ink">
       {children}
     </div>
   );
@@ -145,14 +165,11 @@ export function Button({
   className?: string;
 }) {
   const variants: Record<string, string> = {
-    primary:
-      "bg-indigo-600 text-white hover:bg-indigo-500 disabled:bg-indigo-300 dark:disabled:bg-indigo-900",
-    secondary:
-      "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800",
-    danger:
-      "border border-red-300 bg-white text-red-700 hover:bg-red-50 dark:border-red-900 dark:bg-transparent dark:text-red-400 dark:hover:bg-red-950/40",
-    ghost:
-      "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+    // The accent earns its loudness by being rare: primary actions only.
+    primary: "bg-accent text-on-accent hover:bg-accent-hover",
+    secondary: "border border-line-strong bg-card text-ink hover:bg-card-sunken",
+    danger: "border border-danger/40 text-danger hover:bg-danger/10",
+    ghost: "text-muted hover:bg-card-sunken hover:text-ink",
   };
 
   return (
@@ -160,7 +177,7 @@ export function Button({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
     >
       {children}
     </button>
@@ -169,14 +186,35 @@ export function Button({
 
 export function Spinner({ className = "h-4 w-4" }: { className?: string }) {
   return (
-    <svg className={`animate-spin ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <svg
+      className={`animate-spin ${className}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle
+        className="opacity-25"
+        cx="12"
+        cy="12"
+        r="10"
+        stroke="currentColor"
+        strokeWidth="4"
+      />
       <path
         className="opacity-75"
         fill="currentColor"
         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
       />
     </svg>
+  );
+}
+
+/** Small caps metadata chip used for genre / year / track count. */
+export function Chip({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded-sm bg-card-sunken px-1.5 py-0.5 text-[11px] tracking-wide text-muted">
+      {children}
+    </span>
   );
 }
 
@@ -190,7 +228,7 @@ export function StarRating({
   onChange?: (rating: number | null) => void;
   size?: "sm" | "md";
 }) {
-  const dimension = size === "sm" ? "text-base" : "text-xl";
+  const dimension = size === "sm" ? "text-sm" : "text-xl";
 
   return (
     <div className={`flex items-center gap-0.5 ${dimension}`}>
@@ -204,11 +242,7 @@ export function StarRating({
           onClick={() => onChange?.(value === star ? null : star)}
           className={`leading-none transition ${
             onChange ? "cursor-pointer hover:scale-110" : "cursor-default"
-          } ${
-            value !== null && star <= value
-              ? "text-amber-400"
-              : "text-slate-300 dark:text-slate-600"
-          }`}
+          } ${value !== null && star <= value ? "text-accent" : "text-line-strong"}`}
         >
           ★
         </button>

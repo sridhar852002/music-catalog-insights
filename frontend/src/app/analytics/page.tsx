@@ -75,7 +75,7 @@ function AnalyticsView() {
         action={
           <Link
             href="/search"
-            className="inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-500"
+            className="inline-flex items-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent transition hover:bg-accent-hover"
           >
             Go to search
           </Link>
@@ -87,8 +87,8 @@ function AnalyticsView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold tracking-tight sm:text-2xl">Analytics</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <h1 className="font-display text-3xl text-ink sm:text-4xl">Analytics</h1>
+        <p className="mt-1 text-sm text-muted">
           Everything below is computed from the {summary.totalAlbums} album
           {summary.totalAlbums === 1 ? "" : "s"} in your library.
         </p>
@@ -195,12 +195,12 @@ function StatTile({
   hint?: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+    <div className="rounded-lg border border-line bg-card p-4">
+      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
         {label}
       </p>
-      <p className="mt-1 text-2xl font-bold tabular-nums sm:text-3xl">{value}</p>
-      {hint ? <p className="mt-1 text-xs text-slate-400">{hint}</p> : null}
+      <p className="mt-1 font-display text-3xl tabular-nums text-ink sm:text-4xl">{value}</p>
+      {hint ? <p className="mt-1 text-xs text-faint">{hint}</p> : null}
     </div>
   );
 }

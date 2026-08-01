@@ -76,8 +76,8 @@ function ChartTooltip({
         borderColor: "var(--chart-tooltip-border)",
       }}
     >
-      <p className="font-medium text-slate-900 dark:text-slate-100">{label}</p>
-      <p className="mt-0.5 text-slate-600 dark:text-slate-400">
+      <p className="font-medium text-ink">{label}</p>
+      <p className="mt-0.5 text-muted">
         {entry.value} {valueLabel}
       </p>
     </div>
@@ -105,21 +105,21 @@ export function ChartCard({
   const [view, setView] = useState<"chart" | "table">("chart");
 
   return (
-    <div className="viz-root rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div className="viz-root rounded-lg border border-line bg-card p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm font-semibold text-ink">
             {title}
           </h3>
           {subtitle ? (
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+            <p className="mt-0.5 text-xs text-muted">{subtitle}</p>
           ) : null}
         </div>
 
         <button
           type="button"
           onClick={() => setView((v) => (v === "chart" ? "table" : "chart"))}
-          className="shrink-0 rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="shrink-0 rounded-md border border-line-strong px-2 py-1 text-xs font-medium text-muted transition hover:bg-card-sunken hover:text-ink"
         >
           {view === "chart" ? "Table" : "Chart"}
         </button>
@@ -130,19 +130,19 @@ export function ChartCard({
       ) : (
         <div className="max-h-72 overflow-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 bg-white dark:bg-slate-900">
-              <tr className="border-b border-slate-200 dark:border-slate-800">
-                <th className="py-2 pr-3 font-medium text-slate-600 dark:text-slate-400">
+            <thead className="sticky top-0 bg-card">
+              <tr className="border-b border-line">
+                <th className="py-2 pr-3 font-medium text-muted">
                   {table.columns[0]}
                 </th>
-                <th className="py-2 text-right font-medium text-slate-600 dark:text-slate-400">
+                <th className="py-2 text-right font-medium text-muted">
                   {table.columns[1]}
                 </th>
               </tr>
             </thead>
             <tbody>
               {table.rows.map(([key, value]) => (
-                <tr key={key} className="border-b border-slate-100 dark:border-slate-800/60">
+                <tr key={key} className="border-b border-line">
                   <td className="py-1.5 pr-3">{key}</td>
                   <td className="py-1.5 text-right tabular-nums">{value}</td>
                 </tr>
@@ -220,13 +220,13 @@ export function GenreDonut({ data }: { data: LabelledCount[] }) {
               style={{ background: colors[index % colors.length] }}
               aria-hidden="true"
             />
-            <span className="flex-1 truncate text-slate-700 dark:text-slate-300">
+            <span className="flex-1 truncate text-ink">
               {segment.label}
             </span>
-            <span className="tabular-nums text-slate-500 dark:text-slate-400">
+            <span className="tabular-nums text-muted">
               {segment.count}
             </span>
-            <span className="w-10 text-right tabular-nums text-xs text-slate-400">
+            <span className="w-10 text-right tabular-nums text-xs text-faint">
               {total > 0 ? Math.round((segment.count / total) * 100) : 0}%
             </span>
           </li>
@@ -330,14 +330,14 @@ export function GrowthLine({ data }: { data: GrowthPoint[] }) {
   if (data.length < 2) {
     const only = data[0];
     return (
-      <div className="flex h-56 flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 px-6 text-center dark:border-slate-700">
+      <div className="flex h-56 flex-col items-center justify-center rounded-lg border border-dashed border-line-strong px-6 text-center">
         <p className="text-2xl font-bold tabular-nums">{only ? only.cumulative : 0}</p>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+        <p className="mt-1 text-sm text-muted">
           {only
             ? `albums, all added in ${only.month}`
             : "No albums saved yet"}
         </p>
-        <p className="mt-2 max-w-xs text-xs text-slate-400">
+        <p className="mt-2 max-w-xs text-xs text-faint">
           The growth trend appears once your library spans more than one month.
         </p>
       </div>

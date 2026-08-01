@@ -35,7 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   if (loading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="h-6 w-6 text-slate-400" />
+        <Spinner className="h-6 w-6 text-faint" />
         <span className="sr-only">Loading</span>
       </div>
     );
@@ -43,38 +43,44 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/search" className="flex items-center gap-2 font-semibold">
-            <span aria-hidden="true">♪</span>
-            <span className="hidden sm:inline">Music Catalog Insights</span>
-            <span className="sm:hidden">MCI</span>
+      <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link href="/search" className="flex items-baseline gap-2">
+            <span className="font-display text-lg tracking-tight text-ink">
+              Music Catalog
+            </span>
+            <span className="hidden text-[11px] uppercase tracking-[0.18em] text-faint sm:inline">
+              Insights
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
-                  pathname === item.href
-                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                    : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`rounded-md px-3 py-1.5 text-sm transition ${
+                    active
+                      ? "bg-accent-soft font-medium text-accent"
+                      : "text-muted hover:bg-card-sunken hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden text-sm text-slate-500 sm:inline dark:text-slate-400">
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm text-muted sm:inline">
               {user.displayName}
             </span>
             <button
               type="button"
               onClick={logout}
-              className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition hover:bg-card-sunken"
             >
               Sign out
             </button>
@@ -83,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label="Toggle navigation"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+              className="rounded-md p-2 text-muted transition hover:bg-card-sunken md:hidden"
             >
               <span aria-hidden="true">☰</span>
             </button>
@@ -91,16 +97,16 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         {menuOpen ? (
-          <nav className="border-t border-slate-200 px-4 py-2 md:hidden dark:border-slate-800">
+          <nav className="border-t border-line px-5 py-2 md:hidden">
             {NAV.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className={`block rounded-md px-3 py-2 text-sm font-medium ${
+                className={`block rounded-md px-3 py-2 text-sm ${
                   pathname === item.href
-                    ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
-                    : "text-slate-600 dark:text-slate-300"
+                    ? "bg-accent-soft font-medium text-accent"
+                    : "text-muted"
                 }`}
               >
                 {item.label}
@@ -110,7 +116,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+      <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">{children}</main>
     </div>
   );
 }
