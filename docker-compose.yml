@@ -13,9 +13,16 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      # Host 5433, not 5432: most machines doing this assignment already run a local
+      # Postgres, and binding the default port would fail to start the stack. The API
+      # talks to the container on 5432 over the compose network regardless; this
+      # mapping only exists so you can psql into it from the host.
+      - "5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # Postgres 18+ expects the volume at /var/lib/postgresql, not at the
+      # /var/lib/postgresql/data path used by 17 and earlier. Mounting the old path
+      # makes the container refuse to start ("PostgreSQL data in unused mount").
+      - pgdata:/var/lib/postgresql
     healthcheck:
       # The API's Flyway migration fails if it starts before Postgres accepts
       # connections, so the dependency below waits on this rather than on start-up.

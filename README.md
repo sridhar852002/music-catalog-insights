@@ -260,6 +260,23 @@ the filter that actually ran ("Showing albums in genre Rock, sorted by your rati
 descending"), so a user can see when the question was misread instead of silently
 trusting a wrong result set.
 
+### Verified against the live model
+
+Both paths were exercised end-to-end against real NVIDIA NIM, not mocks:
+
+| Check | Result |
+|---|---|
+| Raw `POST /v1/chat/completions` with `z-ai/glm-5.2` | `200`, `finish_reason: stop` |
+| Response shape | `content` + `reasoning_content` — the reasoning field is real, and binding it was necessary |
+| Planner output format | GLM-5.2 wraps its JSON in a ` ```json ` fence — recovered correctly by `JsonExtractor` |
+| `/api/ai/query` with a valid key | `plannedBy: z-ai/glm-5.2`, `notice: null` |
+| `/api/ai/query` with a key NIM rejects | `200` with `plannedBy: fallback` and an honest notice — **never a 503** |
+
+The live model is also measurably better than the fallback on the case the fallback
+is documented to miss: *"jazz albums from the 50s and 60s"* yields `1950–1969` from
+GLM-5.2 versus `1950–1959` from the rule parser, which only captures the first
+decade it sees.
+
 ### Provider notes
 
 NVIDIA NIM exposes an OpenAI-compatible `POST /v1/chat/completions`. Two deliberate
@@ -382,13 +399,12 @@ Two things that bite in this order:
 (set in `frontend/Dockerfile`), so the Vercel build is completely stock. Both build
 paths are verified.
 
-> **Status — please read.** The deployment configuration is committed and the app
-> runs correctly end-to-end locally, but **there is no live deployment yet**, and
-> the Docker images have not been built: the Docker daemon was unavailable on the
-> machine this was developed on, so `docker compose up` and both Dockerfiles are
-> written but unverified. Publishing also needs Render/Vercel accounts under your
-> control. The steps above are complete; expect to debug the container builds on
-> first run.
+> **Status.** Both Docker images build and the full `docker compose` stack has been
+> run and verified: Postgres healthy, Flyway migration applied, API health green,
+> frontend serving, and register → search → save → AI query exercised against the
+> containerised API. **There is no live public deployment yet** — that needs
+> Render/Vercel accounts under your control — but nothing in the code or config is
+> known to be outstanding.
 
 ## Trade-offs and what I'd do next
 
