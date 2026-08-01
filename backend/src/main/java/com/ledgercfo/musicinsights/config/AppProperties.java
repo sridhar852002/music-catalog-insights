@@ -48,6 +48,21 @@ public record AppProperties(Jwt jwt, Cors cors, Itunes itunes, Ai ai) {
             @Positive int connectTimeoutMs,
             @Positive int readTimeoutMs) {
 
+        /**
+         * Trims the key on the way in, not just on the way out. A trailing newline is a
+         * one-click mistake in almost every host's "paste a secret" text box (Render's
+         * included), and {@code java.net.http.HttpClient} rejects any header value
+         * containing one - so an untrimmed key fails every single request with an
+         * opaque "invalid header value" instead of visibly failing at startup. Trimming
+         * here means every reader of {@code apiKey()} gets a clean value automatically,
+         * not just the one call site that happened to remember to trim.
+         */
+        public Ai {
+            if (apiKey != null) {
+                apiKey = apiKey.strip();
+            }
+        }
+
         public boolean isConfigured() {
             return apiKey != null && !apiKey.isBlank();
         }
